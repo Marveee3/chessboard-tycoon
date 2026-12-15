@@ -2,12 +2,50 @@
 <html lang="ru">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
     <title>Chessboard Tycoon</title>
     <link rel="icon" href="./icon.png" />
     <script async src="https://games.pikabu.ru/sdk/sdk.js" onload="window.__PkbSDKLoaded=1" onerror="window.__PkbSDKLoaded=-1"></script>
     <script type="module" crossorigin src="./assets/index-od-ZNpq9.js"></script>
     <link rel="stylesheet" crossorigin href="./assets/index-CVPFNG_E.css">
+    <style>
+      html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#2b0d1a}
+      #app{position:fixed;inset:0;width:100vw;height:100dvh;overflow:hidden;transform:none !important}
+      #game{display:block;width:100%;height:100%}
+      #rotate-overlay{display:none;position:fixed;inset:0;z-index:9999;background:#2b0d1a;color:#f3dab2;align-items:center;justify-content:center;text-align:center;padding:24px;font:700 28px/1.3 monospace}
+      #rotate-overlay .sub{font-size:16px;opacity:.8;margin-top:10px;font-weight:400}
+      @media (orientation:portrait) and (max-width: 900px){#rotate-overlay{display:flex}#app{visibility:hidden}}
+      .hud-upgrades-toggle{display:none}
+      @media (max-width: 900px), (max-height: 500px) {
+        .hud-col-left{left:0;right:0;top:auto;bottom:0;width:auto !important;height:auto;max-height:42vh;flex-direction:row;align-items:flex-end;padding:6px;gap:6px;overflow:visible}
+        .hud-shop-panel{flex:1 1 auto;max-width:100%;overflow:hidden}
+        .hud-shop{flex-direction:row;overflow-x:auto;overflow-y:hidden;gap:6px;padding:6px;-webkit-overflow-scrolling:touch}
+        .hud-card{min-width:150px;width:150px;flex:0 0 auto;height:56px}
+        .hud-skills{flex:0 0 auto;min-width:150px;max-width:220px}
+        .hud-col-right{top:var(--topbar-h);right:0;bottom:auto;max-height:calc(100dvh - var(--topbar-h) - 8px);width:min(320px, 86vw) !important;transform:translateX(calc(100% + 8px));transition:transform .18s ease;z-index:20;pointer-events:none}
+        .hud-col-right.open{transform:translateX(0);pointer-events:none}
+        .hud-col-right .hud-panel{pointer-events:auto}
+        .hud-upgrades-toggle{display:inline-flex;align-items:center;justify-content:center;position:absolute;right:8px;top:calc(var(--topbar-h) + 8px);z-index:21;min-width:44px;min-height:44px;padding:8px 10px;font-size:14px;pointer-events:auto;white-space:nowrap}
+        .hud-window{width:min(96vw,680px) !important;max-width:96vw !important;max-height:calc(100dvh - 16px);overflow:auto}
+        .hud-options,.hud-data,.hud-confirm{width:min(96vw,680px) !important}
+        .hud-rebirth{overflow:auto;-webkit-overflow-scrolling:touch}
+        .hud-rebirth-tree{position:relative;left:auto;top:auto;transform:none;margin:140px auto 80px;min-width:1210px;min-height:360px}
+        .hud-rebirth-progress{position:sticky;top:44px;left:auto;transform:none;margin:0 auto}
+        .hud-rebirth-close,.hud-rebirth-restart{position:sticky;bottom:8px;display:inline-block;left:auto;transform:none;margin:8px}
+        .hud-tooltip{max-width:min(300px,86vw)}
+        .hud-topbar .hud-money{width:min(216px,34vw);font-size:clamp(20px,4vw,34px)}
+        .hud-topbar .hud-income{left:min(236px,36vw);width:min(190px,28vw)}
+        .hud-topbar .hud-board{width:min(400px,40vw)}
+        .hud-topbar .hud-btn-rebirth{width:min(236px,28vw);font-size:clamp(14px,2.2vw,18px)}
+      }
+      @media (pointer: coarse) {
+        .btn,.hud-card,.hud-upg-card,.hud-upg-toggle,.hud-skill,.hud-rebirth-card{min-height:44px}
+        .hud-upg-arrow{min-width:44px;min-height:44px;width:44px;height:44px}
+        .hud-card{min-height:56px}
+        .hud-opt-col .btn,.hud-data-buttons .btn,.hud-confirm-buttons .btn,.hud-upg-delete{min-height:44px}
+        .hud-btn-options{min-width:44px;min-height:44px}
+      }
+    </style>
   </head>
   <body>
     <div id="app">
@@ -16,5 +54,6 @@
       <div class="vignette"></div>
       <div id="hud"></div>
     </div>
+    <div id="rotate-overlay"><div><div>Поверните телефон</div><div class="sub">Игра работает в альбомной ориентации</div></div></div>
   </body>
 </html>
